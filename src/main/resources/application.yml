@@ -1,0 +1,16 @@
+spring:
+  application.name: spring_security
+  datasource:
+    url: jdbc:postgresql://localhost:5432/admin-db
+    username: admin-apps
+    password: adminpass
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  thymeleaf:
+    cache: false
+
+server:
+  port: 9997
