@@ -11,6 +11,14 @@ spring:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
   thymeleaf:
     cache: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: .....
+            client-secret: .....
+            scope: openid, profile, email
 
 server:
   port: 9997

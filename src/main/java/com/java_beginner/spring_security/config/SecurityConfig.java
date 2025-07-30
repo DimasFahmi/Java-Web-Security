@@ -27,12 +27,16 @@ public class SecurityConfig {
                                 .csrf(csrf -> csrf
                                                 .ignoringRequestMatchers("/api/**", "/jwt/**"))
                                 .authorizeHttpRequests(auth -> auth
-                                                .requestMatchers("/api/register", "/jwt/login", "/login", "/css/**").permitAll()
+                                                .requestMatchers("/api/register", "/jwt/login", "/login", "/css/**")
+                                                .permitAll()
                                                 .anyRequest().authenticated())
                                 .formLogin(form -> form
                                                 .loginPage("/login")
                                                 .defaultSuccessUrl("/home", true)
                                                 .permitAll())
+                                .oauth2Login(oauth -> oauth
+                                                .loginPage("/login") // halaman login yang sama
+                                                .defaultSuccessUrl("/home", true))
                                 .logout(logout -> logout.permitAll())
                                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                                 .exceptionHandling(ex -> ex

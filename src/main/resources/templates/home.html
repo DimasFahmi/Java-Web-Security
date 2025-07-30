@@ -6,8 +6,9 @@
 </head>
 
 <body>
-    <h1>Welcome Home!</h1>
-    <p>You are logged in.</p>
+    <h2>Welcome, <span th:text="${name}"></span>!</h2>
+    <p>Email: <span th:text="${email}"></span></p>
+    <p>Login Type: <span th:text="${loginType}"></span></p>
 </body>
 
 </html>
